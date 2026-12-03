@@ -1,0 +1,35 @@
+export default {
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  safelist: ['bygga-card', 'bygga-btn-primary', 'bygga-btn-secondary', 'bygga-btn-ghost'],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Nunito', 'PingFang SC', 'Hiragino Maru Gothic ProN', 'Yuanti SC', 'YouYuan', 'Microsoft YaHei', 'sans-serif'],
+      },
+      colors: {
+        canvas: '#F6F6F2',
+        cream: '#F6F6F2',
+        surface: '#FFFFFF',
+        line: '#E6E6E0',
+        subtle: '#EFEFEA',
+        skyCanvas: '#F2F7FF',
+        mint: '#4CD4A0',
+        mintDark: '#2EB07E',
+        sky: '#58B4FF',
+        skyDark: '#2F8FE0',
+        coral: '#FF6B6B',
+        tangerine: '#FF9F43',
+        butter: '#FFF3C4',
+        butterDark: '#E8CE74',
+        blossom: '#FFE4EC',
+        blossomDark: '#F0B2C7',
+        ink: '#181818',
+        mutedInk: '#6E6E68',
+        charcoal: '#4A4A4A',
+        warmGray: '#7B8494',
+        brickRed: '#A33E50',
+      },
+    },
+  },
+  plugins: [],
+}

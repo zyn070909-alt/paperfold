@@ -1,0 +1,429 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TutorialCollection",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tutorials": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Tutorial"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "version",
+    "tutorials"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Tutorial": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "difficulty": {
+          "enum": [
+            "入门",
+            "进阶",
+            "挑战"
+          ]
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "paper": {
+          "$ref": "#/$defs/Paper"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FoldAction"
+          }
+        },
+        "finishMarks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FinishMark"
+          }
+        },
+        "is3D": {
+          "type": "boolean"
+        },
+        "category": {
+          "type": "string"
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "foldFrames": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FoldFrame"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "subtitle",
+        "difficulty",
+        "estimatedMinutes",
+        "paper",
+        "actions",
+        "finishMarks"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "not": {
+          "required": [
+            "foldFrames"
+          ]
+        }
+      },
+      "then": {
+        "properties": {
+          "actions": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "Paper": {
+      "type": "object",
+      "properties": {
+        "shape": {
+          "enum": [
+            "square",
+            "diamond"
+          ],
+          "description": "坐标与纸张尺寸独立。square 顶点为 (-1,-1), (1,-1), (1,1), (-1,1)，面积为 4。diamond 顶点为 (0,-1), (1,0), (0,1), (-1,0)，面积为 2。+Y 为画面下方。"
+        },
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frontColor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "backColor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frontName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "backName": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "shape",
+        "size",
+        "frontColor",
+        "backColor",
+        "frontName",
+        "backName"
+      ],
+      "additionalProperties": false
+    },
+    "Point": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "FoldAction": {
+      "type": "object",
+      "properties": {
+        "step": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "从 1 开始连续递增。"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "foldType": {
+          "enum": [
+            "valley",
+            "mountain"
+          ],
+          "description": "谷折向 +Z 翻，山折向 -Z 翻。"
+        },
+        "crease": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "$ref": "#/$defs/Point"
+            },
+            "end": {
+              "$ref": "#/$defs/Point"
+            }
+          },
+          "required": [
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        },
+        "movingPoint": {
+          "$ref": "#/$defs/Point",
+          "description": "严格位于当前纸张移动侧内，用于确定折痕的移动侧。"
+        },
+        "targetPoint": {
+          "$ref": "#/$defs/Point",
+          "description": "movingPoint 关于 crease 所在直线的镜像点。"
+        },
+        "shortInstruction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "angleDeg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 180,
+          "default": 180
+        },
+        "layerScope": {
+          "enum": [
+            "all",
+            "top",
+            "bottom",
+            "topHalf",
+            "bottomHalf"
+          ],
+          "default": "all"
+        }
+      },
+      "required": [
+        "step",
+        "id",
+        "foldType",
+        "crease",
+        "movingPoint",
+        "targetPoint",
+        "shortInstruction",
+        "instruction",
+        "cue",
+        "hint"
+      ],
+      "additionalProperties": false
+    },
+    "FinishMark": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "eye",
+            "nose",
+            "mouth",
+            "whisker",
+            "dot"
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "x2": {
+          "type": "number"
+        },
+        "y2": {
+          "type": "number"
+        },
+        "color": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "Point3D": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "FoldFrameFace": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vertices": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Point"
+              },
+              "minItems": 3
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Point3D"
+              },
+              "minItems": 3
+            }
+          ]
+        },
+        "layer": {
+          "type": "integer"
+        },
+        "faceUp": {
+          "type": "boolean"
+        },
+        "isMoving": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "vertices",
+        "layer",
+        "faceUp"
+      ],
+      "additionalProperties": false
+    },
+    "FoldFrameTransition": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "fold",
+            "unfold",
+            "flip",
+            "morph"
+          ]
+        },
+        "crease": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "$ref": "#/$defs/Point"
+            },
+            "end": {
+              "$ref": "#/$defs/Point"
+            }
+          },
+          "required": [
+            "start",
+            "end"
+          ],
+          "additionalProperties": false
+        },
+        "foldType": {
+          "enum": [
+            "valley",
+            "mountain"
+          ]
+        },
+        "angleDeg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 180
+        },
+        "movingFaceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "FoldHinge": {
+      "type": "object",
+      "properties": {
+        "faceA": { "type": "string", "minLength": 1 },
+        "faceB": { "type": "string", "minLength": 1 },
+        "edge": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Point" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "kind": { "enum": ["folded", "flat"] }
+      },
+      "required": ["faceA", "faceB", "edge", "kind"],
+      "additionalProperties": false
+    },
+    "FoldFrame": {
+      "type": "object",
+      "properties": {
+        "faces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FoldFrameFace"
+          },
+          "minItems": 1
+        },
+        "hinges": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/FoldHinge" }
+        },
+        "transition": {
+          "$ref": "#/$defs/FoldFrameTransition"
+        }
+      },
+      "required": [
+        "faces"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
